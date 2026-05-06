@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Suscripción</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .formulario{
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align: center;
+            color: #333;
+        }
+
+        input[type="email"]{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .checkbox{
+            margin-bottom: 15px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+            background: #0077ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background: #005ecc;
+        }
+
+        #mensaje{
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="formulario">
+        <h2>Suscripción</h2>
+
+        <form id="formulario">
+            
+            <label>Correo Electrónico:</label>
+            <input type="email" placeholder="ejemplo@gmail.com" required>
+
+            <div class="checkbox">
+                <input type="checkbox" id="terminos" required>
+                <label for="terminos">
+                    Acepto términos y condiciones
+                </label>
+            </div>
+
+            <button type="submit">Suscribirse</button>
+
+        </form>
+
+        <p id="mensaje"></p>
+    </div>
+
+    <script>
+        const formulario = document.getElementById("formulario");
+        const mensaje = document.getElementById("mensaje");
+
+        formulario.addEventListener("submit", function(event){
+            event.preventDefault();
+
+            mensaje.textContent = "¡Te has suscrito correctamente!";
+        });
+    </script>
+
+</body>
+</html>
